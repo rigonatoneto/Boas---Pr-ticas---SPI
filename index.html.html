@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revista AutoPractice Journal — Edição Especial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    /* --- RESET & VARIÁVEIS --- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-color: #f4f4f0;
+      --paper-bg: #ffffff;
+      --primary: #111e2e;
+      --accent: #a32a2a;
+      --text-dark: #222222;
+      --text-muted: #555555;
+      --border-color: #e0e0d8;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-dark);
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* --- CONTAINER DA FOLHA DUPLA (SPREAD) --- */
+    .magazine-spread {
+      width: 100%;
+      max-width: 1200px;
+      background-color: var(--paper-bg);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: row;
+      overflow: hidden;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    /* Efeito de dobra no meio da revista */
+    .magazine-spread::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to right, rgba(0,0,0,0.08), rgba(0,0,0,0.02) 50%, rgba(0,0,0,0.08));
+      z-index: 10;
+    }
+
+    .page {
+      flex: 1;
+      padding: 50px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      min-height: 700px;
+    }
+
+    /* --- ESTILOS DE CABEÇALHO E RODAPÉ DA PÁGINA --- */
+    .page-header {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .page-footer {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      padding-top: 10px;
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* --- CAPA (PÁGINA 1) --- */
+    .cover {
+      background: linear-gradient(180deg, #0b131f 0%, #1a2a3a 100%);
+      color: #ffffff;
+      padding: 60px 40px;
+    }
+
+    .cover-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 2.8rem;
+      letter-spacing: 4px;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 10px;
+      margin-bottom: 5px;
+    }
+
+    .cover-tagline {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #cccccc;
+      margin-bottom: 60px;
+    }
+
+    .cover-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+
+    .cover-subhead {
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.6;
+      color: #dddddd;
+      margin-bottom: 40px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #fff;
+      padding: 8px 16px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* --- TIPOGRAFIA EDITORIAL --- */
+    h2.editorial-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+
+    .columns-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    p.body-text {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-dark);
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+
+    p.body-text::first-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      float: left;
+      line-height: 1;
+      padding-right: 8px;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* --- PULL QUOTE (DESTAQUE) --- */
+    .pull-quote {
+      border-top: 2px solid var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding: 20px 10px;
+      margin: 25px 0;
+      text-align: center;
+    }
+
+    .pull-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+
+    .pull-quote span {
+      display: block;
+      margin-top: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-style: normal;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* --- BOXES E TABELAS --- */
+    .feature-box {
+      background-color: #f8f8f6;
+      border-left: 4px solid var(--accent);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .feature-box h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .feature-box ul {
+      list-style: none;
+    }
+
+    .feature-box li {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 15px;
+    }
+
+    .feature-box li::before {
+      content: "■";
+      color: var(--accent);
+      font-size: 0.6rem;
+      position: absolute;
+      left: 0;
+      top: 2px;
+    }
+
+    /* RESPONSIVIDADE PARA TELAS MENORES */
+    @media (max-width: 900px) {
+      .magazine-spread { flex-direction: column; }
+      .magazine-spread::before { display: none; }
+      .columns-2 { grid-template-columns: 1fr; }
+      .page { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== FOLHA DUPLA 1: CAPA & EDITORIAL ==================== -->
+  <div class="magazine-spread">
+    
+    <!-- PÁGINA 1: CAPA -->
+    <div class="page cover">
+      <div>
+        <div class="cover-brand">AutoPractice</div>
+        <div class="cover-tagline">Journal • Edição 03</div>
+      </div>
+      
+      <div>
+        <span class="cover-badge">Case de Sucesso</span>
+        <h1 class="cover-headline">O Segredo do Bestseller</h1>
+        <p class="cover-subhead">Como a sinergia entre Engenharia, Marketing e Pós-Venda quebrou recordes de pré-venda do novo SUV Vanguard.</p>
+      </div>
+
+      <div style="font-size: 0.75rem; letter-spacing: 1px; opacity: 0.8;">
+        PUBLICAÇÃO INTERNA DE BOAS PRÁTICAS
+      </div>
+    </div>
+
+    <!-- PÁGINA 2: EDITORIAL DA LIDERANÇA -->
+    <div class="page">
+      <div class="page-header">
+        <span>Editorial</span>
+        <span>AutoPractice Journal</span>
+      </div>
+
+      <div>
+        <h2 class="editorial-title">A Magia Acontece no Chão de Fábrica e na Loja</h2>
+        
+        <div class="pull-quote">
+          <p>"Carro bom na planta não vende sozinho. Carro no showroom sem vendedor treinado é custo de pátio. A vitória veio da união total."</p>
+          <span>— Diretoria Comercial & Operações</span>
+        </div>
+
+        <p class="body-text">O segmento de SUVs compactos é um dos mais acirrados do mercado. Superar as metas de vendas em 140% no primeiro trimestre exigiu mais do que um design atraente: exigiu alinhamento absoluto entre quem projeta, quem divulga e quem entrega a chave na ponta.</p>
+        
+        <p class="body-text" style="text-indent: 0;">Nesta edição, detalhamos como a integração das equipes eliminou gargalos históricos de comunicação e transformou o lançamento do Vanguard em um marco da indústria.</p>
+      </div>
+
+      <div class="page-footer">
+        <span>02</span>
+        <span>Sinergia & Performance</span>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- ==================== FOLHA DUPLA 2: REPORTAGEM & CHECKLIST ==================== -->
+  <div class="magazine-spread">
+    
+    <!-- PÁGINA 3: REPORTAGEM PRINCIPAL -->
+    <div class="page">
+      <div class="page-header">
+        <span>Reportagem Especial</span>
+        <span>AutoPractice Journal</span>
+      </div>
+
+      <div>
+        <h2 class="editorial-title">Os 3 Pilares da Engrenagem</h2>
+        
+        <div class="columns-2">
+          <div>
+            <p class="body-text"><strong>1. Escuta Ativa:</strong> A engenharia participou de simulações de atendimento nas concessionárias para entender as dúvidas reais dos clientes antes de fechar o design interno.</p>
+            <p class="body-text"><strong>2. Mídia sem Jargão:</strong> O marketing abandonou os termos estritamente técnicos e focou na comunicação de benefícios práticos, como segurança familiar e conectividade útil.</p>
+          </div>
+          <div>
+            <p class="body-text"><strong>3. Test-Drive Padrão:</strong> 100% da rede recebeu frota de demonstração pronta no dia 1, com vendedores treinados para destacar os pontos fortes da suspensão.</p>
+          </div>
+        </div>
+
+        <div class="feature-box" style="margin-top: 15px;">
+          <h4>📊 Resultados Alcançados</h4>
+          <ul>
+            <li><strong>+140%</strong> acima da meta planejada no 1º mês.</li>
+            <li><strong>88%</strong> de conversão de vendas após o Test-Drive.</li>
+            <li><strong>Zero Ruptura</strong> de peças no pós-venda inicial.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>03</span>
+        <span>Estratégia de Lançamento</span>
+      </div>
+    </div>
+
+    <!-- PÁGINA 4: CHECKLIST E VOZES DO CAMPO -->
+    <div class="page">
+      <div class="page-header">
+        <span>Boas Práticas</span>
+        <span>AutoPractice Journal</span>
+      </div>
+
+      <div>
+        <h2 class="editorial-title">Vozes do Campo & Checklist</h2>
+
+        <div class="feature-box">
+          <h4>🛠️ Checklist do Showroom Perfeito</h4>
+          <ul>
+            <li>Veículo de teste limpo e abastecido até as 8h.</li>
+            <li>Vendedor apto a demonstrar os assistentes de condução (ADAS).</li>
+            <li>Pós-Venda alinhado com estoque de acessórios na entrega.</li>
+            <li>Feedback diário de objeções enviado para a fábrica.</li>
+          </ul>
+        </div>
+
+        <div style="margin-top: 25px;">
+          <p class="body-text" style="font-style: italic; color: #444;">
+            "Pela primeira vez, recebemos um treinamento onde entendemos o porquê de cada botão no painel. Quando o cliente entra no carro, a gente não vende ficha técnica, vende a experiência real."
+          </p>
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">— Gerente de Vendas da Rede</span>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>04</span>
+        <span>Guia Prático de Campo</span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
