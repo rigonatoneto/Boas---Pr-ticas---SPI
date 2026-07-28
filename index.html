@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revista Digital Apsen — Edição Especial Sinergia Adequa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --apsen-blue: #002b7f;
+            --apsen-light-blue: #0066cc;
+            --apsen-accent: #60a5fa;
+            --bg-neutral: #0f172a;
+            --paper-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            background-color: var(--bg-neutral);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            gap: 40px;
+        }
+
+        .magazine-spread {
+            width: 100%;
+            max-width: 1240px;
+            background-color: var(--paper-bg);
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: row;
+            overflow: hidden;
+            position: relative;
+            min-height: 720px;
+        }
+
+        .magazine-spread::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to right, rgba(0,0,0,0.08), rgba(0,0,0,0.02) 50%, rgba(0,0,0,0.08));
+            z-index: 10;
+        }
+
+        .page {
+            flex: 1;
+            padding: 45px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .page-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+            margin-top: 25px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .cover-page {
+            background: linear-gradient(135deg, #001233 0%, #002b7f 60%, #004080 100%);
+            color: #ffffff;
+            padding: 50px;
+        }
+
+        .cover-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .cover-logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #ffffff;
+        }
+
+        .cover-badge {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #93c5fd;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cover-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .cover-subtitle {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        h2.editorial-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: var(--apsen-blue);
+            margin-bottom: 18px;
+            line-height: 1.25;
+            font-weight: 700;
+        }
+
+        .columns-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        p.body-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #334155;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        p.body-text::first-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            float: left;
+            line-height: 0.9;
+            padding-right: 8px;
+            color: var(--apsen-blue);
+            font-weight: 700;
+        }
+
+        .pull-quote {
+            background: linear-gradient(135deg, #f8fafc 0%, #ebf3fa 100%);
+            border-left: 5px solid var(--apsen-blue);
+            border-radius: 0 10px 10px 0;
+            padding: 22px 25px;
+            margin: 20px 0;
+        }
+
+        .pull-quote blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-style: italic;
+            color: var(--apsen-blue);
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .pull-quote cite {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-style: normal;
+        }
+
+        .feature-box {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .feature-box h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--apsen-blue);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-box ul {
+            list-style: none;
+        }
+
+        .feature-box li {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #334155;
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .feature-box li i {
+            position: absolute;
+            left: 0;
+            top: 3px;
+            color: var(--apsen-light-blue);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .stat-card {
+            background-color: #ebf3fa;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--apsen-blue);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 960px) {
+            .magazine-spread {
+                flex-direction: column;
+                min-height: auto;
+            }
+            .magazine-spread::before {
+                display: none;
+            }
+            .columns-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== FOLHA DUPLA 1: CAPA & EDITORIAL ==================== -->
+    <div class="magazine-spread">
+        
+        <!-- PÁGINA 1: CAPA DA REVISTA -->
+        <div class="page cover-page">
+            <div class="cover-header">
+                <div class="cover-logo">APSEN <span style="font-weight: 400; font-size: 15px; opacity: 0.8;">| REVISTA DIGITAL</span></div>
+                <span class="cover-badge">EDIÇÃO ESPECIAL 2026</span>
+            </div>
+
+            <div style="margin: auto 0;">
+                <div style="color: #60a5fa; font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px;">
+                    <i class="fa-solid fa-bolt"></i> BOAS PRÁTICAS &amp; SINERGIA DE CAMPO
+                </div>
+                <h1 class="cover-title">Conexão Campo &amp; PDV:<br><span style="color: #60a5fa;">A Sinergia Adequa</span></h1>
+                <p class="cover-subtitle">
+                    Como a união entre Propaganda Médica (Demanda) e Comercial (Trade/PDV) transforma a prescrição clínica em produto na prateleira sem ruptura.
+                </p>
+            </div>
+
+            <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e1;">
+                <div>
+                    <strong>PRODUTO EM DESTAQUE:</strong> Adequa 1000mg
+                </div>
+                <div>
+                    <strong>REGIONAL:</strong> Regional SPI
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA 2: EDITORIAL DA LIDERANÇA -->
+        <div class="page">
+            <div class="page-header">
+                <span>Palavra da Liderança</span>
+                <span>Apsen Digital • Edição #01</span>
+            </div>
+
+            <div>
+                <h2 class="editorial-title">A Magia Acontece no Encontro das Duas Pontas</h2>
+
+                <div class="pull-quote">
+                    <blockquote>
+                        "Prescrição médica sem produto na gôndola é intenção perdida. Produto na gôndola sem prescrição é estoque parado. O sucesso do Adequa nasce exatamente na união desses dois mundos."
+                    </blockquote>
+                    <cite>— Diretoria Comercial &amp; Vendas Apsen</cite>
+                </div>
+
+                <p class="body-text">
+                    Lançar ou consolidar um suplemento de alta performance como o <strong>Adequa 1000mg</strong> exige mais do que uma boa comunicação médica: exige velocidade e alinhamento cirúrgico no ponto de venda.
+                </p>
+
+                <p class="body-text">
+                    O recente encontro de integração reuniu as equipes de <strong>Geração de Demanda</strong> e <strong>Comercial/PDV</strong> para alinhar a rota completa do produto. O objetivo foi claro: garantir que o médico prescreva no consultório e o paciente encontre o Adequa na farmácia da esquina na mesma semana.
+                </p>
+            </div>
+
+            <div class="page-footer">
+                <span>Página 02</span>
+                <span>Editorial Executivo</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== FOLHA DUPLA 2: REPORTAGEM & CHECKLIST ==================== -->
+    <div class="magazine-spread">
+
+        <!-- PÁGINA 3: REPORTAGEM ESPECIAL -->
+        <div class="page">
+            <div class="page-header">
+                <span>Reportagem de Capa</span>
+                <span>Sinergia Adequa</span>
+            </div>
+
+            <div>
+                <h2 class="editorial-title">Os 4 Passos da Sinergia Perfeita</h2>
+
+                <div class="columns-2">
+                    <div>
+                        <p class="body-text">
+                            <strong>1. Mapeamento Cruzado:</strong> O propagandista identifica os consultórios com maior potencial de prescrição e compartilha com o Comercial a lista de farmácias num raio de 500 metros.
+                        </p>
+                        <p class="body-text">
+                            <strong>2. Abastecimento Preventivo:</strong> O time Comercial atua nas redes regionais antes do pico de visitas, prevenindo rupturas no momento em que a primeira receita chegar.
+                        </p>
+                    </div>
+                    <div>
+                        <p class="body-text">
+                            <strong>3. Capacitação do Balcão:</strong> Treinamento rápido para que o balconista entenda a proposta de recuperação muscular do Adequa e faça o atendimento receptivo perfeito.
+                        </p>
+                        <p class="body-text">
+                            <strong>4. Loop de Feedback:</strong> Alertas em tempo real entre o representante de demanda e o consultor de vendas para corrigir rapidamente estoques em lojas específicas.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">+85%</div>
+                        <div class="stat-label">Positivação em PDVs Estratégicos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">Zero</div>
+                        <div class="stat-label">Ruptura Inicial nas Farmácias Polo</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>Página 03</span>
+                <span>Estratégia de Integração</span>
+            </div>
+        </div>
+
+        <!-- PÁGINA 4: CHECKLIST DE BOAS PRÁTICAS -->
+        <div class="page">
+            <div class="page-header">
+                <span>Guia de Campo</span>
+                <span>Boas Práticas</span>
+            </div>
+
+            <div>
+                <h2 class="editorial-title">Checklist de Campo para Amanhã</h2>
+
+                <div class="feature-box">
+                    <h4><i class="fa-solid fa-list-check"></i> Ações do Propagandista (Demanda)</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-check-circle"></i> Compartilhar semanalmente com o Comercial a lista dos médicos foco prescritores de Adequa.</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Confirmar durante as visitas médicas se os pacientes estão encontrando o produto facilmente.</li>
+                    </ul>
+                </div>
+
+                <div class="feature-box">
+                    <h4><i class="fa-solid fa-store"></i> Ações do Consultor Comercial (Trade/PDV)</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-check-circle"></i> Garantir a estocagem e visibilidade do Adequa nas farmácias ao redor dos médicos foco.</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Orientar o gerente da loja e os balconistas sobre os diferenciais do suplemento.</li>
+                    </ul>
+                </div>
+
+                <div style="background-color: #002b7f; color: #ffffff; padding: 20px; border-radius: 10px; text-align: center; margin-top: 15px;">
+                    <i class="fa-solid fa-award" style="font-size: 24px; color: #60a5fa; margin-bottom: 8px;"></i>
+                    <p style="font-size: 13px; font-weight: 600; line-height: 1.4;">"Juntos, transformamos prescrição em liderança de mercado para a Apsen!"</p>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>Página 04</span>
+                <span>Apsen Farmacêutica • 2026</span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
